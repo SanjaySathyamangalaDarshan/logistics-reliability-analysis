@@ -42,4 +42,13 @@ The two datasets come from different companies, so the link is a simulated fleet
 *(Completed at the end of the project. Current known limits: Olist is Brazilian data, Olist has no carrier ID, and the fleet link is simulated.)*
 
 ## Status
-Started December 2, 2026. Work in progress.
+Work in progress.
+
+## Definitions
+- **Delayed:** `order_delivered_customer_date` later than `order_estimated_delivery_date` (delivered orders with a delivery date only)
+- **delay_days:** delivered date minus estimated date (positive = late)
+- **delivery_days:** delivered date minus purchase date
+- **Stages:** approval (purchase to approved), handover (approved to carrier), transit (carrier to customer)
+- **Analysis window:** January 2017 to August 2018 (20 months). 2016 and Sep-Oct 2018 have very few orders, so they would distort trends. This excludes 349 orders (0.35%).
+- **Excluded orders:** 8 orders marked delivered have no delivery date and are left out of delay analysis.
+- **Customers:** `customer_id` is created per order. Real customers are counted with `customer_unique_id` (96,096 customers across 99,441 orders).
