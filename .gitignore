@@ -1,0 +1,25 @@
+# Raw data files
+data/
+*.csv
+*.xlsx
+*.parquet
+*.hyper
+
+# Python & notebooks
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets & OS/editor clutter
+.env
+.DS_Store
+Thumbs.db
+
+# Allow final deliverables
+!excel/*.xlsx
+!powerbi/*.csv
+
+# Ignore Excel temp/lock files (keep this AFTER the allow rules)
+~$*
