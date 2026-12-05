@@ -20,3 +20,15 @@
 | `clean_reviews` | 98,673 | order (`order_id`) | `order_id`, `review_score` (`INT`), `answered_ts` (`TIMESTAMP`). Deduplicated from `99,224` raw reviews keeping the latest `review_answer_timestamp` per order. |
 | `clean_geolocation` | 19,015 | zip code prefix (`zip_prefix`) | `zip_prefix`, averaged `lat`, averaged `lng`. Collapsed from `1,000,163` raw points to prevent join fan-out. |
 | `orders_enriched` | 94,931 | single-seller delivered order | All `clean_orders` columns + `customer_unique_id`, `customer_state`, `customer_zip`, `seller_state`, `seller_zip`, `route` (`seller_state > customer_state`), `items`, `item_value`, `freight_value`, `review_score`. Excludes `1,278` multi-seller orders (`8.22%` delayed; `93,599` with `stage_valid = TRUE`). |
+
+## Scania APS Failure Data (Raw Files, Added Day 4)
+| File | Rows | Columns | Notes |
+|---|---|---|---|
+| `aps_failure_training_set.csv` | 60,000 | 171 | 59,000 `neg`, 1,000 `pos` (1.67%) |
+| `aps_failure_test_set.csv` | 16,000 | 171 | 15,625 `neg`, 375 `pos` (2.34%); used as the simulated unseen fleet |
+
+- **`class`:** Target variable (`neg` = no air pressure system failure, `pos` = APS failure).
+- **Features:** 170 anonymised numeric sensor features (names like `aa_000`, including histogram-style binned counters).
+- **Missing values:** Stored as literal text `na` and loaded with `na_values="na"`; 8 columns have over 50% missing values (2 columns over 80% missing; 591 complete rows in training).
+- **Cost rule:** **500** per missed failure (False Negative), **10** per unnecessary inspection / false alarm (False Positive).
+- **Excluded files:** `_processed` files in `data/scania/` are not used.
