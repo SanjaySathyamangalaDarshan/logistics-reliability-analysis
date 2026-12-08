@@ -32,3 +32,10 @@
 - **Missing values:** Stored as literal text `na` and loaded with `na_values="na"`; 8 columns have over 50% missing values (2 columns over 80% missing; 591 complete rows in training).
 - **Cost rule:** **500** per missed failure (False Negative), **10** per unnecessary inspection / false alarm (False Positive).
 - **Excluded files:** `_processed` files in `data/scania/` are not used.
+
+## Analysis Views
+
+| View | Grain (One row per) | Key columns | Notes |
+|---|---|---|---|
+| `v_fulfilment_by_customer_state` | `customer_state` (24 states with ≥ 100 orders; 94,744 of 94,931 orders covered) | `customer_state`, `orders`, `avg_delivery_days`, `median_delivery_days`, `avg_approval_hours`, `avg_handover_days`, `avg_transit_days`, `delay_pct`, `slowest_rank` | Built from `orders_enriched`; stage averages (`approval_hours`, `handover_days`, `transit_days`) filter `stage_valid = TRUE`. Ranked descending by `AVG(delivery_days)`. |
+| `v_fulfilment_by_seller_state` | `seller_state` (13 states with ≥ 100 orders; 94,682 of 94,931 orders covered) | `seller_state`, `orders`, `avg_delivery_days`, `median_delivery_days`, `avg_approval_hours`, `avg_handover_days`, `avg_transit_days`, `delay_pct`, `slowest_handover_rank` | Built from `orders_enriched`; stage averages filter `stage_valid = TRUE`. Ranked descending by `AVG(handover_days) FILTER (WHERE stage_valid)`. |

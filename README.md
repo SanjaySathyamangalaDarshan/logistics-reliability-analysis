@@ -28,7 +28,12 @@ The two datasets come from different companies, so the link is a simulated fleet
 - **Power BI:** Delay performance pages, fleet risk scorecard, KPI cards, slicers
 
 ## Key Findings
-*(Filled in as the analysis is completed.)*
+- Carrier transit is 74% of delivery time. Regional gaps come almost entirely from transit (SP 5.6 days vs AM 23.5), since handover is flat across states (2.3 to 3.1 days).
+- Delivery is fastest in SP (8.8 days) and slowest in northern and north-eastern states (AM 26.4, AL 24.6, PA 23.8).
+- Delay rate depends on both the promised margin and how consistent delivery is. States whose average cushion is small relative to the spread of delivery times (AL, MA, CE, BA, RJ) are late 11 to 24% of the time; states with a large margin (SP, MG, PR) are late 5 to 7%.
+- Two states, SP (30.5%) and RJ (21.2%), produce about half of all late orders. RJ is the clearest target: 12.8% of orders but 21.2% of delays.
+- Sellers are concentrated: SP ships about 71% of orders. Seller handover is flat (1.7 to 3.1 days) except in MA (4.7 days, 23.20% late, 388 orders), so seller handling is a small, targeted problem and carrier transit is the large one.
+- Distance matters: cross-state orders take 15.2 days vs 7.9 within a state and make up about 73% of late orders. SP sellers shipping to other states are 39% of orders but about 52% of late orders.
 
 ## Data Cleaning
 | Step | Rows left | Removed | Why |
