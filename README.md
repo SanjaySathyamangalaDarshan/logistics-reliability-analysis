@@ -28,12 +28,15 @@ The two datasets come from different companies, so the link is a simulated fleet
 - **Power BI:** Delay performance pages, fleet risk scorecard, KPI cards, slicers
 
 ## Key Findings
-- Carrier transit is 74% of delivery time. Regional gaps come almost entirely from transit (SP 5.6 days vs AM 23.5), since handover is flat across states (2.3 to 3.1 days).
-- Delivery is fastest in SP (8.8 days) and slowest in northern and north-eastern states (AM 26.4, AL 24.6, PA 23.8).
-- Delay rate depends on both the promised margin and how consistent delivery is. States whose average cushion is small relative to the spread of delivery times (AL, MA, CE, BA, RJ) are late 11 to 24% of the time; states with a large margin (SP, MG, PR) are late 5 to 7%.
-- Two states, SP (30.5%) and RJ (21.2%), produce about half of all late orders. RJ is the clearest target: 12.8% of orders but 21.2% of delays.
-- Sellers are concentrated: SP ships about 71% of orders. Seller handover is flat (1.7 to 3.1 days) except in MA (4.7 days, 23.20% late, 388 orders), so seller handling is a small, targeted problem and carrier transit is the large one.
-- Distance matters: cross-state orders take 15.2 days vs 7.9 within a state and make up about 73% of late orders. SP sellers shipping to other states are 39% of orders but about 52% of late orders.
+- **Delays are concentrated in time.** Nov 2017, Feb 2018 and Mar 2018 hold 45.8% of all late orders (3,577 of 7,804) from 21.7% of orders. Those three months were 17.35% late; the other 17 months were 5.69% (8.22% overall). Nov 2017 coincides with a volume peak (+63% orders vs October); Feb and Mar 2018 do not. The spike months were identified after looking at the monthly data.
+- **The spike-month slowdown is carrier transit.** Versus Oct 2017, transit rose 2.7 days (Nov), 5.0 (Feb) and 4.6 (Mar) while seller handover moved by 0.5 days or less, and the order mix in those months was normal. Promised delivery stayed at 22 to 25 days, so the average cushion fell from about 11 days to 5.6-7.5. The data does not show what caused the slowdown.
+- **Carrier transit is 74% of delivery time.** Regional gaps come almost entirely from transit (SP 5.6 days vs AM 23.5), since handover is flat across customer states (2.3 to 3.1 days). Delivery is fastest in SP (8.8 days) and slowest in northern and north-eastern states (AM 26.4, AL 24.6, PA 23.8).
+- **Delay rate depends on both the promised margin and how consistent delivery is.** Customer states whose average cushion is small relative to the spread of delivery times (AL, MA, CE, BA, RJ) are late 11 to 24% of the time; states with a large margin (SP, MG, PR) are late 5 to 7%. This ratio is essentially a z-score of the promised date, so the fit is partly built in.
+- **Distance matters.** Cross-state orders take 15.2 days vs 7.9 within a state and make up about 73% of late orders. SP sellers shipping to other states are 39% of orders but about 52% of late orders.
+- **By customer state, SP (30.5%) and RJ (21.2%) hold about half of all late orders.** RJ is the clearest target: 12.8% of orders but 21.2% of delays.
+- **By route, SP > RJ is the clearest problem:** about 500 to 600 excess late orders (6.5 to 7.7% of all late orders, depending on whether routes are compared with the network average or the cross-state average), followed by SP > BA, SP > ES and SP > CE. The ten worst routes hold only about 13 to 16% of excess late orders, so delays are spread across the network. 737 of SP > RJ's 1,258 late orders fall in the three spike months (39.99% late vs 8.42% in the other months).
+- **SP-origin shipments to other states are late more often than other origins to the same destinations, mostly in the spike months.** 79% of the excess (786 of 996 late orders) falls in Nov 2017, Feb 2018 and Mar 2018 (26.32% late vs 16.54% expected). In the other 17 months the gap is small (6.47% vs 5.73%) and comes from tighter promises on equally fast deliveries; in the spike months SP orders were also 2.12 days slower.
+- **Seller handling is a small, targeted problem.** SP ships about 71% of orders and seller handover is flat (1.7 to 3.1 days) except in MA (4.7 days, 23.20% late, 388 orders).
 
 ## Data Cleaning
 | Step | Rows left | Removed | Why |
