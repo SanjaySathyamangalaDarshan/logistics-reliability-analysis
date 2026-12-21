@@ -37,6 +37,12 @@ The two datasets come from different companies, so the link is a simulated fleet
 - **By route, SP > RJ is the clearest problem:** about 500 to 600 excess late orders (6.5 to 7.7% of all late orders, depending on whether routes are compared with the network average or the cross-state average), followed by SP > BA, SP > ES and SP > CE. The ten worst routes hold only about 13 to 16% of excess late orders, so delays are spread across the network. 737 of SP > RJ's 1,258 late orders fall in the three spike months (39.99% late vs 8.42% in the other months).
 - **SP-origin shipments to other states are late more often than other origins to the same destinations, mostly in the spike months.** 79% of the excess (786 of 996 late orders) falls in Nov 2017, Feb 2018 and Mar 2018 (26.32% late vs 16.54% expected). In the other 17 months the gap is small (6.47% vs 5.73%) and comes from tighter promises on equally fast deliveries; in the spike months SP orders were also 2.12 days slower.
 - **Seller handling is a small, targeted problem.** SP ships about 71% of orders and seller handover is flat (1.7 to 3.1 days) except in MA (4.7 days, 23.20% late, 388 orders).
+![Delay rate by purchase month](images/delay_by_month.png)
+*Three months (Nov 2017, Feb and Mar 2018, shaded) hold 45.8% of late orders.*
+![Delay rate by distance band](images/delay_by_distance.png)
+*Distance matters mainly in the spike months: about 6% late under 100 km, 17-27% beyond; in normal months only a mild rise beyond 1,000 km.*
+![Delay rate by weekday](images/delay_by_weekday.png)
+*Orders placed early in the week are late slightly more often; the effect is small next to the month effect.*
 
 ## Data Cleaning
 | Step | Rows left | Removed | Why |
