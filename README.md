@@ -43,6 +43,11 @@ The two datasets come from different companies, so the link is a simulated fleet
 *Distance matters mainly in the spike months: about 6% late under 100 km, 17-27% beyond; in normal months only a mild rise beyond 1,000 km.*
 ![Delay rate by weekday](images/delay_by_weekday.png)
 *Orders placed early in the week are late slightly more often; the effect is small next to the month effect.*
+- **Late delivery is strongly associated with bad reviews, and the effect is non-linear.** Average review score is 4.32 on time, 3.77 at 1-3 days late, 2.32 at 4-7 days and 1.73 at 8+ days. The drop holds outside the spike months (4.33 vs 2.81 in normal months). Late orders are 8.1% of reviewed orders but 35.5% of 1-2 star reviews; the other 64.5% come from on-time orders.
+- **Estimates are heavily padded, and padding hides dissatisfaction.** 58.9% of orders arrive 10+ days early. Among on-time orders, the average review falls from 4.45 (under 7 days) to 3.93 (21+ days), so on-time rate alone is a misleading KPI; the dashboard shows delivery days next to it.
+
+![Review score by lateness](images/review_by_lateness.png)
+*Average review score falls sharply once an order is more than 3 days late.*
 
 ## Data Cleaning
 | Step | Rows left | Removed | Why |
