@@ -48,6 +48,7 @@ The two datasets come from different companies, so the link is a simulated fleet
 
 ![Review score by lateness](images/review_by_lateness.png)
 *Average review score falls sharply once an order is more than 3 days late.*
+- **Predictive maintenance (baseline):** a logistic regression on the Scania APS data costs 17,190 on the test set at the break-even threshold, vs 156,250 for inspecting every truck (the cheaper naive strategy); it catches 348 of 375 failures. Accuracy would have picked the most expensive threshold. The threshold is tuned with cross-validation next.
 
 ## Data Cleaning
 | Step | Rows left | Removed | Why |
