@@ -48,7 +48,18 @@ The two datasets come from different companies, so the link is a simulated fleet
 
 ![Review score by lateness](images/review_by_lateness.png)
 *Average review score falls sharply once an order is more than 3 days late.*
-- **Predictive maintenance (baseline):** a logistic regression on the Scania APS data costs 17,190 on the test set at the break-even threshold, vs 156,250 for inspecting every truck (the cheaper naive strategy); it catches 348 of 375 failures. Accuracy would have picked the most expensive threshold. The threshold is tuned with cross-validation next.
+- **Predictive maintenance (tuned, 5-fold CV thresholds):**
+
+| Model | Threshold (chosen by CV) | Failures caught (of 375) | False alarms | Test cost |
+|---|---|---|---|---|
+| Inspect every truck | n/a | 375 | 15,625 | 156,250 |
+| Logistic regression | 0.015 | 351 | 464 | 16,640 |
+| Random forest | 0.055 | 364 | 403 | 9,530 |
+| Gradient boosting | 0.006 | 366 | 626 | 10,760 |
+
+*Gradient boosting moved from an initial grid-edge 0.005 (test cost 9,360) to 0.006 after extending the grid downward from the training curve; test cell ran twice for transparency.*
+![Cost against threshold](images/cost_vs_threshold.png)
+```[cite: 6, 7, 9, 11, 12]
 
 ## Data Cleaning
 | Step | Rows left | Removed | Why |
@@ -85,6 +96,7 @@ The delay rate is 8.13% in `clean_orders` and 8.22% in `orders_enriched`, so the
 - **Brazilian data:** Olist covers Brazilian sellers and customers, so findings show the method, not German delivery performance.
 - **No carrier ID:** Olist has no carrier field, so the analysis compares delivery stages and routes, not carriers.
 - **Simulated fleet link:** The delivery and truck datasets come from different companies, so the combined view is a scenario, not a real finding.
+- Features are anonymised, so the model's signals cannot be interpreted physically; the test set has 375 failures, so cost differences of a few hundred are noise; the 500 and 10 costs are the dataset's rule with no stated currency
 
 ## Status
 On progress
