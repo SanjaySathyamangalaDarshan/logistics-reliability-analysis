@@ -59,7 +59,6 @@ The two datasets come from different companies, so the link is a simulated fleet
 
 *Gradient boosting moved from an initial grid-edge 0.005 (test cost 9,360) to 0.006 after extending the grid downward from the training curve; test cell ran twice for transparency.*
 ![Cost against threshold](images/cost_vs_threshold.png)
-```[cite: 6, 7, 9, 11, 12]
 
 ## Data Cleaning
 | Step | Rows left | Removed | Why |
