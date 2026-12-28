@@ -69,7 +69,12 @@ Track wrong assumptions, surprising data behaviour, misleading obvious answers, 
 - **Misleading obvious answer:** The default threshold (0.5) gives the highest accuracy (99.0%) and looks like the best model, but it is the most expensive: 55,990 vs 17,190 at the break-even threshold (0.0196), where accuracy is lower (97.5%). A model that never flags a truck already scores 97.66% accuracy. With a 500 vs 10 cost ratio, accuracy ranks thresholds backwards, so I evaluate by total cost.
 - **Surprise:** The break-even threshold from the cost ratio (10 / (500 + 10) = 0.0196) gave the lowest cost of the three thresholds I tried, without any tuning: 348 of 375 failures caught (92.8% recall) for 369 false alarms. The cost was still falling, so I tune the threshold with training-set cross-validation next, and report test cost only once.
 
-## 2026-12-24 (Day 11)
+## 2026-12-24 
 - **Misleading obvious answer:** Gradient boosting has the lowest cross-validated cost, so it looks like the winner, but after extending the grid its test cost rose from 9,360 (threshold 0.005) to 10,760 (0.006) while its cross-validated cost fell from 40,960 to 39,800. A threshold change of 0.001 swung the test cost by 1,400 (5 to 9 missed failures), so with 375 test failures I cannot rank the two tree models; they are tied within noise.
 - **Wrong assumption:** I assumed a more complex model would need much more tuning to beat the baseline. With default settings the tree models cut cost by 35-43% compared with tuned logistic regression (9,530 and 10,760 vs 16,640 on test) and by about 93-94% against inspecting every truck. Tuning logistic regression's threshold only improved it by 3% (17,190 at break-even to 16,640 at 0.015).
 - **Decision:** I extended the threshold grid after seeing that one model's minimum sat on its edge (a decision from the training curve, not the test set), and the test cell ran twice. The final model is chosen by the rule fixed in advance (lowest cross-validated cost): gradient boosting, with random forest equivalent within noise.
+
+## 2026-12-28: fleet risk table
+- Refit the final model (gradient boosting) and checked it reproduced Day 11 exactly (366 caught, 9 missed, 626 false alarms) before building anything.
+- Assigned regions randomly by order share so the two datasets connect for the dashboard, and documented in `fleet_scenario.md` that regional risk differences are noise.
+- **Decision**: Medium tier = next 10% of trucks by score (not a second threshold), to keep one cost-based rule and avoid inventing cut-offs.

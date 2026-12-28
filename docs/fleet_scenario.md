@@ -24,3 +24,11 @@ Olist (deliveries) and Scania (truck sensors) come from different companies, so 
 ## Additional limits
 - Each Scania row is treated as one truck, but the dataset gives no vehicle IDs, so this is an assumption.
 - Delivery cost and maintenance cost are shown side by side for one hypothetical operator. The two datasets do not come from the same company.
+
+## Fleet risk table 
+- Model: gradient boosting (`HistGradientBoostingClassifier`, `random_state=42`), trained on the Scania training set only.
+- Fleet: the 16,000 trucks of the Scania test set, scored once. Threshold 0.006, chosen by 5-fold CV on the training set.
+- Region: each truck is assigned a seller_state at random (`numpy` seed 42), weighted by each state's share of Olist orders.
+- Tiers: High = flagged by the model (992 trucks); Medium = next 10% of trucks by risk score (1,600); Low = the rest (13,408).
+- Outcome column (Caught failure / False alarm / Missed failure / No action needed) uses the Scania test labels, as a simulation of what would have happened.
+- Regional differences in risk are random by construction. They carry no information about real regions and are not shown as findings.

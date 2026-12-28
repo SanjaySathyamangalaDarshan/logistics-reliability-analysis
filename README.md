@@ -50,15 +50,20 @@ The two datasets come from different companies, so the link is a simulated fleet
 *Average review score falls sharply once an order is more than 3 days late.*
 - **Predictive maintenance (tuned, 5-fold CV thresholds):**
 
-| Model | Threshold (chosen by CV) | Failures caught (of 375) | False alarms | Test cost |
-|---|---|---|---|---|
-| Inspect every truck | n/a | 375 | 15,625 | 156,250 |
-| Logistic regression | 0.015 | 351 | 464 | 16,640 |
-| Random forest | 0.055 | 364 | 403 | 9,530 |
-| Gradient boosting | 0.006 | 366 | 626 | 10,760 |
+| Strategy / model | Threshold | Caught (of 375) | Missed | False alarms | Recall | Precision | Test cost |
+|---|---|---|---|---|---|---|---|
+| Never flag (reactive) | n/a | 0 | 375 | 0 | 0 | n/a | 187,500 |
+| Inspect every truck | n/a | 375 | 0 | 15,625 | 1.000 | 0.023 | 156,250 |
+| Logistic regression | 0.015 | 351 | 24 | 464 | 0.936 | 0.431 | 16,640 |
+| Random forest | 0.055 | 364 | 11 | 403 | 0.971 | 0.475 | 9,530 |
+| Gradient boosting (final) | 0.006 | 366 | 9 | 626 | 0.976 | 0.369 | 10,760 |
 
-*Gradient boosting moved from an initial grid-edge 0.005 (test cost 9,360) to 0.006 after extending the grid downward from the training curve; test cell ran twice for transparency.*
+*Gradient boosting moved from an initial grid-edge 0.005 (test cost 9,360) to 0.006 after extending the grid downward from the training curve; the test cell ran twice, logged for transparency.*
+
 ![Cost against threshold](images/cost_vs_threshold.png)
+
+Precision is low by design: a missed failure costs 50x a false alarm, so the cost-optimal threshold flags generously. Gradient boosting was chosen by the rule fixed in advance (lowest cross-validated cost). Random forest had a slightly lower test cost (9,530 vs 10,760), but the tree models are within noise of each other, so the pre-set rule stands.
+- **Fleet risk tiers:** the 992 High-risk trucks (6.2% of the fleet) contain 366 of the 375 failures (36.9% failure rate); the other 15,008 trucks contain 9. Medium and Low tiers fail at 0.44% and 0.01%, so inspection effort can be focused on the High tier.
 
 ## Data Cleaning
 | Step | Rows left | Removed | Why |

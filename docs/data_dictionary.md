@@ -46,3 +46,17 @@
 | `v_stage_bottleneck_route_dist` | `route` (`seller_state > customer_state`, routes with ≥ 100 valid-stage orders having distance) | `route`, `seller_state`, `customer_state`, `orders`, `avg_km`, `transit_days`, `transit_excess_vs_distance_days`, `handover_excess_days`, `transit_excess_order_days` | Joins `orders_enriched` (`stage_valid = TRUE`) with `v_order_distance` and benchmarks route transit and handover times against 6 straight-line distance bands (`<100 km` to `2500+ km`). |
 | `v_monthly_stage` | Purchase month (`DATE_TRUNC('month', purchase_ts)`, 20 months from Jan 2017 to Aug 2018) | `month`, `valid_orders`, `approval_days`, `handover_days`, `transit_days` | Built from `orders_enriched`; stage duration averages filter `stage_valid = TRUE`. |
 | `v_delay_drivers` | One row per enriched order (`order_id`, 94,931 rows) | `order_id`, `is_delayed`, `delay_days`, `delivery_days`, `purchase_ts`, `weekday`, `freight_value`, `item_value`, `items`, `weight_g`, `distance_km`, `spike_month` | Combines `orders_enriched` with pre-aggregated order weight (avoiding multi-item join fan-out), `v_order_distance` (99.5% coverage; 0.5% NULL), ISO weekday (`1` = Mon to `7` = Sun), and a shared `spike_month` flag (`2017-11`, `2018-02`, `2018-03`) for Python/Power BI. |
+
+### `fleet_risk.csv` columns
+
+| Column | Type | Description |
+|---|---|---|
+| `vehicle_id` | text | Simulated truck ID, `T00001` to `T16000` |
+| `seller_state` | text | Region, assigned at random with weights equal to each state's share of `orders_enriched` (numpy seed 42). Differences between regions are noise by construction. |
+| `risk_score` | decimal | Model failure probability, rounded to 5 decimals |
+| `actual_failure` | 0/1 | 1 if the truck failed in the Scania test labels (375 trucks) |
+| `risk_rank` | integer | 1 = highest `risk_score` |
+| `flagged` | 0/1 | 1 if `risk_score >= 0.006`, the cost-optimal threshold chosen by 5-fold CV on the training set (992 trucks) |
+| `risk_tier` | text | `High` = flagged (992); `Medium` = next 10% of trucks by score (1,600); `Low` = the rest (13,408) |
+| `outcome` | text | `Caught failure` (366), `False alarm` (626), `Missed failure` (9), `No action needed` (14,999) |
+
